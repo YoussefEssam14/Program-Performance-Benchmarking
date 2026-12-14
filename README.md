@@ -5,13 +5,34 @@ Team members: Moaz Gaballah, Youssef Essam, Eslam Balbaa, Mahmoud Hussein, Mohan
 ## How to run (Group 4a – Memory)
 
 ```
-python memory_benchmark.py
+python group4a_array_sum.py
 ```
 
 - Language: Python 3, source: written by the team
 - Creates a list/array of 10^6, 10^7, 10^8 items and sums it
-- Each size runs 5 times; the average time is printed
+- Each size runs 5 times; every run time, the average and the standard deviation are printed
 - Keep the laptop plugged in and close other applications
+
+## File naming convention
+
+All lowercase, no spaces, words separated by underscores.
+
+```
+Program-Performance-Benchmarking/
+├── README.md
+├── group1_cpu/      group1<letter>_<name>.py      e.g. group1a_primes.py
+├── group2_parallel/ group2<letter>_<name>.py      e.g. group2b_primes_threads.py
+├── group3_graphics/ group3<letter>_<name>.py      e.g. group3a_bouncing_balls.py
+├── group4_memory/   group4a_array_sum.py
+├── group5_disk/     group5<letter>_<name>.py      e.g. group5a_file_write_read.py
+└── results/         group<N><letter>_<member>.txt e.g. group4a_moaz.txt
+```
+
+- Program files: `group<number><letter>_<short_name>.py`
+- Results files: `group<number><letter>_<member first name>.txt` (one per member per program)
+- Save results by running: `python group4a_array_sum.py > ../results/group4a_moaz.txt`
+- Members: `moaz`, `youssef`, `eslam`, `mahmoud`, `mohanad`
+- Everyone uses the same sizes and 5 runs so the devices can be compared
 
 ---
 
@@ -19,7 +40,7 @@ python memory_benchmark.py
 
 | Member | CPU | Cores | RAM | GPU | Storage (SSD/HDD) | OS |
 |---|---|---|---|---|---|---|
-| Moaz Gaballah | | | | | | |
+| Moaz Gaballah | AMD Ryzen 7 7435S | 8 (16 threads) | 16 GB DDR5-4800 | NVIDIA RTX 4050 (6 GB) | 512 GB M.2 NVMe Gen 4 SSD | Linux |
 | Youssef Essam | | | | | | |
 | Eslam Balbaa | | | | | | |
 | Mahmoud Hussein | | | | | | |
@@ -68,17 +89,17 @@ Language/source: Python 3, written by the team (structure used: list / array)
 
 | Items | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | | | | | |
-| 10^7 | | | | | |
-| 10^8 | | | | | |
+| 10^6 | 0.0649 ± 0.0058 s | | | | |
+| 10^7 | 0.6222 ± 0.0091 s | | | | |
+| 10^8 | 6.0417 ± 0.0014 s | | | | |
 
 Raw runs (one table per device):
 
 | Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
 |---|---|---|---|---|---|---|---|---|
-| Moaz Gaballah | 10^6 | | | | | | | |
-| Moaz Gaballah | 10^7 | | | | | | | |
-| Moaz Gaballah | 10^8 | | | | | | | |
+| Moaz Gaballah | 10^6 | 0.0660 | 0.0621 | 0.0720 | 0.0678 | 0.0567 | 0.0649 | 0.0058 |
+| Moaz Gaballah | 10^7 | 0.6335 | 0.6203 | 0.6144 | 0.6298 | 0.6131 | 0.6222 | 0.0091 |
+| Moaz Gaballah | 10^8 | 6.0439 | 6.0405 | 6.0417 | 6.0417 | 6.0405 | 6.0417 | 0.0014 |
 
 Analysis: how time grows with size, effect of RAM, surprising results:
 
