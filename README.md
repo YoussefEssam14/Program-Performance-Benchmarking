@@ -2,6 +2,18 @@
 
 Team members: Moaz Gaballah, Youssef Essam, Eslam Balbaa, Mahmoud Hussein, Mohanad Ahmed
 
+## How to run (Group 1a – CPU)
+
+```
+python group1_cpu/group1a_primes.py
+```
+
+- Language: Python 3, source: written by the team (single-core Sieve of Eratosthenes with `bytearray`)
+- Counts prime numbers up to 10^6 (78,498), 10^7 (664,579), and 10^8 (5,761,455)
+- Each size runs 5 times; every run time, the prime count, the average and the standard deviation are printed
+- Save results by running: `python group1a_primes.py > ../results/group1a_<member>.txt`
+- Keep the laptop plugged in and close other applications
+
 ## How to run (Group 4a – Memory)
 
 ```
@@ -42,7 +54,7 @@ Program-Performance-Benchmarking/
 |---|---|---|---|---|---|---|
 | Moaz Gaballah | AMD Ryzen 7 7435S | 8 (16 threads) | 16 GB DDR5-4800 | NVIDIA RTX 4050 (6 GB) | 512 GB M.2 NVMe Gen 4 SSD | Linux |
 | Youssef Essam | Intel Core i5-14450HX | 10 (16 threads) | 16 GB DDR5-5600 | NVIDIA GeForce RTX 3050 (6 GB) | 1 TB M.2 NVMe SSD | Ubuntu 26.04 LTS |
-| Eslam Balbaa | | | | | | |
+| Eslam Balbaa | Intel Core i7-13700HX | 16 (24 threads) | 16 GB DDR5-4800 | NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) | 512 GB M.2 NVMe SSD | Windows 11 |
 | Mahmoud Hussein | | | | | | |
 | Mohanad Ahmed | | | | | | |
 
@@ -52,14 +64,22 @@ Program-Performance-Benchmarking/
 
 Each table: average ± standard deviation of the 5 runs (seconds; FPS for graphics).
 
-### Group 1: CPU (single core) – Program: ______ (Owner: ___ )
-Language/source: ______
+### Group 1: CPU (single core) – Program 1a: Count prime numbers up to 10^6, 10^7, 10^8 (Owner: Eslam Balbaa)
+Language/source: Python 3 (single-core Sieve of Eratosthenes using `bytearray`, written by the team)
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| Size 1 | | | | | |
-| Size 2 | | | | | |
-| Size 3 | | | | | |
+| 10^6 | | | 0.0480 ± 0.0029 s | | |
+| 10^7 | | | 0.4949 ± 0.0027 s | | |
+| 10^8 | | | 5.5033 ± 0.0655 s | | |
+
+Raw runs (one table per device):
+
+| Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
+|---|---|---|---|---|---|---|---|---|
+| Eslam Balbaa | 10^6 | 0.0502 | 0.0517 | 0.0476 | 0.0450 | 0.0457 | 0.0480 | 0.0029 |
+| Eslam Balbaa | 10^7 | 0.4991 | 0.4932 | 0.4963 | 0.4923 | 0.4938 | 0.4949 | 0.0027 |
+| Eslam Balbaa | 10^8 | 5.4062 | 5.5840 | 5.5359 | 5.4991 | 5.4914 | 5.5033 | 0.0655 |
 
 Analysis: fastest device and why:
 
@@ -80,9 +100,9 @@ Language/source: Python 3 (Tkinter canvas 3D projection, written by the team)
 
 | Input size | Moaz (FPS) | Youssef (FPS) | Eslam (FPS) | Mahmoud (FPS) | Mohanad (FPS) |
 |---|---|---|---|---|---|
-| 10 cubes | | 1479.35 ± 68.11 | | | |
-| 100 cubes | | 305.00 ± 12.70 | | | |
-| 1000 cubes | | 39.93 ± 0.19 | | | |
+| 10 cubes | | 1479.35 ± 68.11 | 417.48 ± 14.14 | | |
+| 100 cubes | | 305.00 ± 12.70 | 48.35 ± 1.62 | | |
+| 1000 cubes | | 39.93 ± 0.19 | 5.15 ± 0.02 | | |
 
 Raw runs (one table per device):
 
@@ -91,15 +111,18 @@ Raw runs (one table per device):
 | Youssef Essam | 10 cubes | 1427.50 | 1397.95 | 1570.73 | 1502.96 | 1497.60 | 1479.35 | 68.11 |
 | Youssef Essam | 100 cubes | 304.92 | 301.06 | 312.57 | 286.41 | 320.05 | 305.00 | 12.70 |
 | Youssef Essam | 1000 cubes | 39.93 | 39.68 | 39.80 | 40.09 | 40.15 | 39.93 | 0.19 |
+| Eslam Balbaa | 10 cubes | 415.57 | 432.47 | 416.13 | 395.79 | 427.45 | 417.48 | 14.14 |
+| Eslam Balbaa | 100 cubes | 47.15 | 46.15 | 48.94 | 49.68 | 49.81 | 48.35 | 1.62 |
+| Eslam Balbaa | 1000 cubes | 5.16 | 5.13 | 5.14 | 5.19 | 5.16 | 5.15 | 0.02 |
 
 ### Group 4: Memory – Program 4a: Create a large list/array and sum its elements (Owner: ___ )
 Language/source: Python 3, written by the team (structure used: list / array)
 
 | Items | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | 0.0649 ± 0.0058 s | 0.0367 ± 0.0014 s | | | |
-| 10^7 | 0.6222 ± 0.0091 s | 0.3734 ± 0.0019 s | | | |
-| 10^8 | 6.0417 ± 0.0014 s | 3.7422 ± 0.0067 s | | | |
+| 10^6 | 0.0649 ± 0.0058 s | 0.0367 ± 0.0014 s | 0.0699 ± 0.0015 s | | |
+| 10^7 | 0.6222 ± 0.0091 s | 0.3734 ± 0.0019 s | 0.7741 ± 0.0066 s | | |
+| 10^8 | 6.0417 ± 0.0014 s | 3.7422 ± 0.0067 s | 7.2683 ± 0.5746 s | | |
 
 Raw runs (one table per device):
 
@@ -111,6 +134,9 @@ Raw runs (one table per device):
 | Youssef Essam | 10^6 | 0.0386 | 0.0380 | 0.0358 | 0.0357 | 0.0356 | 0.0367 | 0.0014 |
 | Youssef Essam | 10^7 | 0.3748 | 0.3717 | 0.3726 | 0.3760 | 0.3719 | 0.3734 | 0.0019 |
 | Youssef Essam | 10^8 | 3.7441 | 3.7350 | 3.7370 | 3.7520 | 3.7428 | 3.7422 | 0.0067 |
+| Eslam Balbaa | 10^6 | 0.0708 | 0.0684 | 0.0689 | 0.0720 | 0.0695 | 0.0699 | 0.0015 |
+| Eslam Balbaa | 10^7 | 0.7825 | 0.7705 | 0.7798 | 0.7703 | 0.7676 | 0.7741 | 0.0066 |
+| Eslam Balbaa | 10^8 | 8.0205 | 7.3040 | 7.6069 | 6.6572 | 6.7531 | 7.2683 | 0.5746 |
 
 Analysis: how time grows with size, effect of RAM, surprising results:
 
@@ -148,6 +174,6 @@ Language/source: ______
 |---|---|---|
 | Moaz Gaballah | Group 4a (Memory - Array Sum) | Prepared Group 4a program, benchmarked on local device |
 | Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 3c & Group 4a on local device |
-| Eslam Balbaa | | |
+| Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c & Group 4a on local device |
 | Mahmoud Hussein | | |
 | Mohanad Ahmed | | |
