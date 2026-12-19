@@ -54,7 +54,7 @@ Program-Performance-Benchmarking/
 |---|---|---|---|---|---|---|
 | Moaz Gaballah | AMD Ryzen 7 7435S | 8 (16 threads) | 16 GB DDR5-4800 | NVIDIA RTX 4050 (6 GB) | 512 GB M.2 NVMe Gen 4 SSD | Linux |
 | Youssef Essam | Intel Core i5-14450HX | 10 (16 threads) | 16 GB DDR5-5600 | NVIDIA GeForce RTX 3050 (6 GB) | 1 TB M.2 NVMe SSD | Ubuntu 26.04 LTS |
-| Eslam Balbaa | Intel Core i7-13700HX | 16 (24 threads) | 16 GB DDR5-4800 | NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) | 512 GB M.2 NVMe SSD | Windows 11 |
+| Eslam Balbaa | Intel Core i7-13700HX | 16 (24 threads) | 16 GB DDR5-4800 | NVIDIA GeForce RTX 4060 (8 GB) | 512 GB M.2 NVMe SSD | Windows 11 |
 | Mahmoud Hussein | | | | | | |
 | Mohanad Ahmed | | | | | | |
 
