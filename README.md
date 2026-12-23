@@ -25,6 +25,19 @@ python group4a_array_sum.py
 - Each size runs 5 times; every run time, the average and the standard deviation are printed
 - Keep the laptop plugged in and close other applications
 
+## How to run (Group 5a – Disk / files)
+
+```
+python group5_disk/group5a_file_write_read.py
+```
+
+- Language: Python 3 (standard library only), source: written by the team
+- Writes and then reads a deterministic text file of 10 MB (10 MiB), 100 MB (100 MiB), and 1 GB (1,024 MiB) using a fixed-seed 1 MiB ASCII text block and `os.fsync()` to flush writes to physical storage
+- Creates the temporary file in the OS local temp directory (outside the repo / cloud-sync folders) and deletes it after each run
+- Each size runs 5 times; total, write, and read times, plus average and standard deviation are printed
+- Save results by running: `python group5_disk/group5a_file_write_read.py > results/group5a_<member>.txt`
+- Keep the laptop plugged in, ensure at least 2 GB of free disk space, and close other applications
+
 ## File naming convention
 
 All lowercase, no spaces, words separated by underscores.
@@ -55,7 +68,7 @@ Program-Performance-Benchmarking/
 | Moaz Gaballah | AMD Ryzen 7 7435S | 8 (16 threads) | 16 GB DDR5-4800 | NVIDIA RTX 4050 (6 GB) | 512 GB M.2 NVMe Gen 4 SSD | Linux |
 | Youssef Essam | Intel Core i5-14450HX | 10 (16 threads) | 16 GB DDR5-5600 | NVIDIA GeForce RTX 3050 (6 GB) | 1 TB M.2 NVMe SSD | Ubuntu 26.04 LTS |
 | Eslam Balbaa | Intel Core i7-13700HX | 16 (24 threads) | 16 GB DDR5-4800 | NVIDIA GeForce RTX 4060 (8 GB) | 512 GB M.2 NVMe SSD | Windows 11 |
-| Mahmoud Hussein | | | | | | |
+| Mahmoud Hussein | Intel Core i5-10500H | 6 (12 threads) | 32 GB DDR4-2933 | NVIDIA GeForce RTX 3050 Ti (4 GB) | 1 TB M.2 NVMe SSD (Crucial P3) | Windows 11 |
 | Mohanad Ahmed | | | | | | |
 
 ---
@@ -69,9 +82,9 @@ Language/source: Python 3 (single-core Sieve of Eratosthenes using `bytearray`, 
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | | | 0.0480 ± 0.0029 s | | |
-| 10^7 | | | 0.4949 ± 0.0027 s | | |
-| 10^8 | | | 5.5033 ± 0.0655 s | | |
+| 10^6 | | | 0.0480 ± 0.0029 s | 0.1842 ± 0.0871 s | |
+| 10^7 | | | 0.4949 ± 0.0027 s | 1.2528 ± 0.0367 s | |
+| 10^8 | | | 5.5033 ± 0.0655 s | 14.0862 ± 1.0249 s | |
 
 Raw runs (one table per device):
 
@@ -80,6 +93,9 @@ Raw runs (one table per device):
 | Eslam Balbaa | 10^6 | 0.0502 | 0.0517 | 0.0476 | 0.0450 | 0.0457 | 0.0480 | 0.0029 |
 | Eslam Balbaa | 10^7 | 0.4991 | 0.4932 | 0.4963 | 0.4923 | 0.4938 | 0.4949 | 0.0027 |
 | Eslam Balbaa | 10^8 | 5.4062 | 5.5840 | 5.5359 | 5.4991 | 5.4914 | 5.5033 | 0.0655 |
+| Mahmoud Hussein | 10^6 | 0.3360 | 0.1689 | 0.1381 | 0.1180 | 0.1600 | 0.1842 | 0.0871 |
+| Mahmoud Hussein | 10^7 | 1.3175 | 1.2457 | 1.2356 | 1.2370 | 1.2280 | 1.2528 | 0.0367 |
+| Mahmoud Hussein | 10^8 | 12.7465 | 14.1026 | 14.0667 | 15.6250 | 13.8903 | 14.0862 | 1.0249 |
 
 Analysis: fastest device and why:
 
@@ -100,9 +116,9 @@ Language/source: Python 3 (Tkinter canvas 3D projection, written by the team)
 
 | Input size | Moaz (FPS) | Youssef (FPS) | Eslam (FPS) | Mahmoud (FPS) | Mohanad (FPS) |
 |---|---|---|---|---|---|
-| 10 cubes | | 1479.35 ± 68.11 | 417.48 ± 14.14 | | |
-| 100 cubes | | 305.00 ± 12.70 | 48.35 ± 1.62 | | |
-| 1000 cubes | | 39.93 ± 0.19 | 5.15 ± 0.02 | | |
+| 10 cubes | | 1479.35 ± 68.11 | 417.48 ± 14.14 | 86.44 ± 16.92 | |
+| 100 cubes | | 305.00 ± 12.70 | 48.35 ± 1.62 | 12.68 ± 0.76 | |
+| 1000 cubes | | 39.93 ± 0.19 | 5.15 ± 0.02 | 1.08 ± 0.17 | |
 
 Raw runs (one table per device):
 
@@ -114,15 +130,18 @@ Raw runs (one table per device):
 | Eslam Balbaa | 10 cubes | 415.57 | 432.47 | 416.13 | 395.79 | 427.45 | 417.48 | 14.14 |
 | Eslam Balbaa | 100 cubes | 47.15 | 46.15 | 48.94 | 49.68 | 49.81 | 48.35 | 1.62 |
 | Eslam Balbaa | 1000 cubes | 5.16 | 5.13 | 5.14 | 5.19 | 5.16 | 5.15 | 0.02 |
+| Mahmoud Hussein | 10 cubes | 64.76 | 73.63 | 99.19 | 89.86 | 104.78 | 86.44 | 16.92 |
+| Mahmoud Hussein | 100 cubes | 12.74 | 13.03 | 12.77 | 13.44 | 11.41 | 12.68 | 0.76 |
+| Mahmoud Hussein | 1000 cubes | 1.13 | 0.86 | 1.31 | 1.12 | 0.98 | 1.08 | 0.17 |
 
 ### Group 4: Memory – Program 4a: Create a large list/array and sum its elements (Owner: ___ )
 Language/source: Python 3, written by the team (structure used: list / array)
 
 | Items | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | 0.0649 ± 0.0058 s | 0.0367 ± 0.0014 s | 0.0699 ± 0.0015 s | | |
-| 10^7 | 0.6222 ± 0.0091 s | 0.3734 ± 0.0019 s | 0.7741 ± 0.0066 s | | |
-| 10^8 | 6.0417 ± 0.0014 s | 3.7422 ± 0.0067 s | 7.2683 ± 0.5746 s | | |
+| 10^6 | 0.0649 ± 0.0058 s | 0.0367 ± 0.0014 s | 0.0699 ± 0.0015 s | 0.1669 ± 0.0154 s | |
+| 10^7 | 0.6222 ± 0.0091 s | 0.3734 ± 0.0019 s | 0.7741 ± 0.0066 s | 1.3456 ± 0.0359 s | |
+| 10^8 | 6.0417 ± 0.0014 s | 3.7422 ± 0.0067 s | 7.2683 ± 0.5746 s | 17.3125 ± 3.1829 s | |
 
 Raw runs (one table per device):
 
@@ -137,17 +156,41 @@ Raw runs (one table per device):
 | Eslam Balbaa | 10^6 | 0.0708 | 0.0684 | 0.0689 | 0.0720 | 0.0695 | 0.0699 | 0.0015 |
 | Eslam Balbaa | 10^7 | 0.7825 | 0.7705 | 0.7798 | 0.7703 | 0.7676 | 0.7741 | 0.0066 |
 | Eslam Balbaa | 10^8 | 8.0205 | 7.3040 | 7.6069 | 6.6572 | 6.7531 | 7.2683 | 0.5746 |
+| Mahmoud Hussein | 10^6 | 0.1828 | 0.1834 | 0.1600 | 0.1592 | 0.1492 | 0.1669 | 0.0154 |
+| Mahmoud Hussein | 10^7 | 1.3984 | 1.3455 | 1.3335 | 1.3517 | 1.2988 | 1.3456 | 0.0359 |
+| Mahmoud Hussein | 10^8 | 14.0906 | 15.0930 | 15.9621 | 21.1140 | 20.3028 | 17.3125 | 3.1829 |
 
 Analysis: how time grows with size, effect of RAM, surprising results:
 
-### Group 5: Disk / files – Program: ______ (Owner: ___ )
-Language/source: ______
+### Group 5: Disk / files – Program 5a: Write and then read a large text file (10 MB, 100 MB, 1 GB) (Owner: Mahmoud Hussein)
+Language/source: Python 3 (standard library only; deterministic 1 MiB ASCII text block with `flush()` + `os.fsync()` on writes and 1 MiB sequential UTF-8 reads, written by the team)
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| Size 1 | | | | | |
-| Size 2 | | | | | |
-| Size 3 | | | | | |
+| 10 MB | | | | 0.1236 ± 0.0217 s | |
+| 100 MB | | | | 0.3863 ± 0.0409 s | |
+| 1 GB | | | | 2.6396 ± 0.1994 s | |
+
+Raw runs (total time = write + read, one table per device):
+
+| Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
+|---|---|---|---|---|---|---|---|---|
+| Mahmoud Hussein | 10 MB | 0.1121 | 0.1037 | 0.1546 | 0.1379 | 0.1097 | 0.1236 | 0.0217 |
+| Mahmoud Hussein | 100 MB | 0.4354 | 0.4147 | 0.3403 | 0.3913 | 0.3497 | 0.3863 | 0.0409 |
+| Mahmoud Hussein | 1 GB | 2.3808 | 2.8022 | 2.4730 | 2.8115 | 2.7308 | 2.6396 | 0.1994 |
+
+Write vs. Read breakdown (Mahmoud Hussein — Crucial P3 1 TB NVMe SSD):
+
+| Size | Write Mean ± SD (s) | Read Mean ± SD (s) | Total Mean ± SD (s) | Effective Write / Read (MiB/s) |
+|---|---|---|---|---|
+| 10 MB (10 MiB) | 0.0219 ± 0.0048 | 0.1017 ± 0.0175 | 0.1236 ± 0.0217 | 456 / 98 |
+| 100 MB (100 MiB) | 0.1757 ± 0.0358 | 0.2106 ± 0.0251 | 0.3863 ± 0.0409 | 569 / 475 |
+| 1 GB (1,024 MiB) | 1.5253 ± 0.1772 | 1.1143 ± 0.0490 | 2.6396 ± 0.1994 | 671 / 919 |
+
+Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5 devices run):
+- **Primary hardware tested:** Secondary storage (NVMe SSD sequential write throughput and `os.fsync()` flush latency), with the OS page cache (RAM) and single-core UTF-8 text decoding affecting the immediate read phase.
+- **Scaling with input size:** Write time scaled nearly linearly with size (~0.022 s → 0.176 s → 1.525 s, reaching ~671 MiB/s at 1 GB). Read time followed a fixed-overhead + linear model (~0.09 s fixed open/OS-scan latency + ~1.0 ms/MiB, reaching ~919 MiB/s at 1 GB).
+- **Surprising result:** At 10 MB, reading (`0.1017 s`) was ~4.6× slower than writing (`0.0219 s`) because Windows file-open metadata + Windows Defender real-time inspection on a newly flushed `.txt` file adds a ~90 ms fixed latency that dominates small files, whereas at 1 GB that fixed cost is amortized and reads (`1.1143 s`) become faster than writes (`1.5253 s`).
 
 ---
 
@@ -175,5 +218,5 @@ Language/source: ______
 | Moaz Gaballah | Group 4a (Memory - Array Sum) | Prepared Group 4a program, benchmarked on local device |
 | Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 3c & Group 4a on local device |
 | Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c & Group 4a on local device |
-| Mahmoud Hussein | | |
+| Mahmoud Hussein | Group 5a (Disk / Files - Large Text File Write & Read) | Prepared Group 5a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Mohanad Ahmed | | |

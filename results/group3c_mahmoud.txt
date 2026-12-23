@@ -1,0 +1,27 @@
+
+=== n = 10 cubes ===
+Run 1: 64.76 FPS (195 frames in 3.01 s)
+Run 2: 73.63 FPS (221 frames in 3.00 s)
+Run 3: 99.19 FPS (298 frames in 3.00 s)
+Run 4: 89.86 FPS (270 frames in 3.00 s)
+Run 5: 104.78 FPS (315 frames in 3.01 s)
+Average : 86.44 FPS
+Std dev : 16.92 FPS
+
+=== n = 100 cubes ===
+Run 1: 12.74 FPS (39 frames in 3.06 s)
+Run 2: 13.03 FPS (40 frames in 3.07 s)
+Run 3: 12.77 FPS (39 frames in 3.05 s)
+Run 4: 13.44 FPS (41 frames in 3.05 s)
+Run 5: 11.41 FPS (35 frames in 3.07 s)
+Average : 12.68 FPS
+Std dev : 0.76 FPS
+
+=== n = 1,000 cubes ===
+Run 1: 1.13 FPS (4 frames in 3.53 s)
+Run 2: 0.86 FPS (3 frames in 3.49 s)
+Run 3: 1.31 FPS (4 frames in 3.06 s)
+Run 4: 1.12 FPS (4 frames in 3.56 s)
+Run 5: 0.98 FPS (3 frames in 3.06 s)
+Average : 1.08 FPS
+Std dev : 0.17 FPS
