@@ -167,14 +167,17 @@ Language/source: Python 3 (standard library only; deterministic 1 MiB ASCII text
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10 MB | | | | 0.1236 ± 0.0217 s | |
-| 100 MB | | | | 0.3863 ± 0.0409 s | |
-| 1 GB | | | | 2.6396 ± 0.1994 s | |
+| 10 MB | | | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | |
+| 100 MB | | | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | |
+| 1 GB | | | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | |
 
 Raw runs (total time = write + read, one table per device):
 
 | Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
 |---|---|---|---|---|---|---|---|---|
+| Eslam Balbaa | 10 MB | 0.2802 | 0.2873 | 0.2712 | 0.2271 | 0.2695 | 0.2671 | 0.0235 |
+| Eslam Balbaa | 100 MB | 0.4419 | 0.2615 | 0.2854 | 0.5266 | 0.6075 | 0.4246 | 0.1501 |
+| Eslam Balbaa | 1 GB | 4.0899 | 3.3872 | 3.6826 | 4.5886 | 3.8500 | 3.9197 | 0.4531 |
 | Mahmoud Hussein | 10 MB | 0.1121 | 0.1037 | 0.1546 | 0.1379 | 0.1097 | 0.1236 | 0.0217 |
 | Mahmoud Hussein | 100 MB | 0.4354 | 0.4147 | 0.3403 | 0.3913 | 0.3497 | 0.3863 | 0.0409 |
 | Mahmoud Hussein | 1 GB | 2.3808 | 2.8022 | 2.4730 | 2.8115 | 2.7308 | 2.6396 | 0.1994 |
@@ -217,6 +220,6 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 |---|---|---|
 | Moaz Gaballah | Group 4a (Memory - Array Sum) | Prepared Group 4a program, benchmarked on local device |
 | Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 3c & Group 4a on local device |
-| Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c & Group 4a on local device |
+| Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Mahmoud Hussein | Group 5a (Disk / Files - Large Text File Write & Read) | Prepared Group 5a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Mohanad Ahmed | | |
