@@ -82,14 +82,17 @@ Language/source: Python 3 (single-core Sieve of Eratosthenes using `bytearray`, 
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | | | 0.0480 ± 0.0029 s | 0.1842 ± 0.0871 s | |
-| 10^7 | | | 0.4949 ± 0.0027 s | 1.2528 ± 0.0367 s | |
-| 10^8 | | | 5.5033 ± 0.0655 s | 14.0862 ± 1.0249 s | |
+| 10^6 | | 0.0550 ± 0.0006 s | 0.0480 ± 0.0029 s | 0.1842 ± 0.0871 s | |
+| 10^7 | | 0.5832 ± 0.0107 s | 0.4949 ± 0.0027 s | 1.2528 ± 0.0367 s | |
+| 10^8 | | 6.5496 ± 0.1379 s | 5.5033 ± 0.0655 s | 14.0862 ± 1.0249 s | |
 
 Raw runs (one table per device):
 
 | Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
 |---|---|---|---|---|---|---|---|---|
+| Youssef Essam | 10^6 | 0.0560 | 0.0548 | 0.0546 | 0.0552 | 0.0544 | 0.0550 | 0.0006 |
+| Youssef Essam | 10^7 | 0.5960 | 0.5673 | 0.5891 | 0.5809 | 0.5824 | 0.5832 | 0.0107 |
+| Youssef Essam | 10^8 | 6.5716 | 6.5934 | 6.5090 | 6.7262 | 6.3476 | 6.5496 | 0.1379 |
 | Eslam Balbaa | 10^6 | 0.0502 | 0.0517 | 0.0476 | 0.0450 | 0.0457 | 0.0480 | 0.0029 |
 | Eslam Balbaa | 10^7 | 0.4991 | 0.4932 | 0.4963 | 0.4923 | 0.4938 | 0.4949 | 0.0027 |
 | Eslam Balbaa | 10^8 | 5.4062 | 5.5840 | 5.5359 | 5.4991 | 5.4914 | 5.5033 | 0.0655 |
@@ -167,14 +170,17 @@ Language/source: Python 3 (standard library only; deterministic 1 MiB ASCII text
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10 MB | | | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | |
-| 100 MB | | | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | |
-| 1 GB | | | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | |
+| 10 MB | | 0.0152 ± 0.0012 s | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | |
+| 100 MB | | 0.1196 ± 0.0017 s | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | |
+| 1 GB | | 1.1556 ± 0.0702 s | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | |
 
 Raw runs (total time = write + read, one table per device):
 
 | Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
 |---|---|---|---|---|---|---|---|---|
+| Youssef Essam | 10 MB | 0.0169 | 0.0149 | 0.0156 | 0.0148 | 0.0136 | 0.0152 | 0.0012 |
+| Youssef Essam | 100 MB | 0.1220 | 0.1201 | 0.1173 | 0.1196 | 0.1190 | 0.1196 | 0.0017 |
+| Youssef Essam | 1 GB | 1.2039 | 1.1668 | 1.2393 | 1.0869 | 1.0811 | 1.1556 | 0.0702 |
 | Eslam Balbaa | 10 MB | 0.2802 | 0.2873 | 0.2712 | 0.2271 | 0.2695 | 0.2671 | 0.0235 |
 | Eslam Balbaa | 100 MB | 0.4419 | 0.2615 | 0.2854 | 0.5266 | 0.6075 | 0.4246 | 0.1501 |
 | Eslam Balbaa | 1 GB | 4.0899 | 3.3872 | 3.6826 | 4.5886 | 3.8500 | 3.9197 | 0.4531 |
@@ -199,10 +205,20 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 
 ## 3. Charts
 
-- Time vs. input size, one line per device (for each program)
-- Speedup vs. number of threads (Group 2)
+- Time (or FPS for Graphics) vs. input size, one line per device (for each program)
+- Speedup vs. number of threads (Group 2 – pending Group 2 results)
 
-(Insert images here)
+### Group 1a: CPU (Prime Counting)
+![Group 1a: CPU Prime Counting](charts/group1a_cpu_primes.png)
+
+### Group 3c: Graphics (Rotating 3D Cubes)
+![Group 3c: Graphics Rotating 3D Cubes](charts/group3c_graphics_cubes.png)
+
+### Group 4a: Memory (Array Sum)
+![Group 4a: Memory Array Sum](charts/group4a_memory_array_sum.png)
+
+### Group 5a: Disk / Files (File Write and Read)
+![Group 5a: Disk File Write and Read](charts/group5a_disk_io.png)
 
 ---
 
@@ -219,7 +235,7 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 | Member | Program prepared | Contribution |
 |---|---|---|
 | Moaz Gaballah | Group 4a (Memory - Array Sum) | Prepared Group 4a program, benchmarked on local device |
-| Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 3c & Group 4a on local device |
+| Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Mahmoud Hussein | Group 5a (Disk / Files - Large Text File Write & Read) | Prepared Group 5a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Mohanad Ahmed | | |

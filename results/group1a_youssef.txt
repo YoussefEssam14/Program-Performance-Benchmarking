@@ -1,0 +1,27 @@
+
+=== n = 1,000,000 ===
+Run 1: 0.0560 s (78,498 primes)
+Run 2: 0.0548 s (78,498 primes)
+Run 3: 0.0546 s (78,498 primes)
+Run 4: 0.0552 s (78,498 primes)
+Run 5: 0.0544 s (78,498 primes)
+Average : 0.0550 s
+Std dev : 0.0006 s
+
+=== n = 10,000,000 ===
+Run 1: 0.5960 s (664,579 primes)
+Run 2: 0.5673 s (664,579 primes)
+Run 3: 0.5891 s (664,579 primes)
+Run 4: 0.5809 s (664,579 primes)
+Run 5: 0.5824 s (664,579 primes)
+Average : 0.5832 s
+Std dev : 0.0107 s
+
+=== n = 100,000,000 ===
+Run 1: 6.5716 s (5,761,455 primes)
+Run 2: 6.5934 s (5,761,455 primes)
+Run 3: 6.5090 s (5,761,455 primes)
+Run 4: 6.7262 s (5,761,455 primes)
+Run 5: 6.3476 s (5,761,455 primes)
+Average : 6.5496 s
+Std dev : 0.1379 s

@@ -1,0 +1,27 @@
+
+=== size = 10 MB (10 MiB) ===
+Run 1: 0.0169 s (write: 0.0062 s, read: 0.0107 s)
+Run 2: 0.0149 s (write: 0.0056 s, read: 0.0093 s)
+Run 3: 0.0156 s (write: 0.0048 s, read: 0.0108 s)
+Run 4: 0.0148 s (write: 0.0053 s, read: 0.0095 s)
+Run 5: 0.0136 s (write: 0.0046 s, read: 0.0090 s)
+Average : 0.0152 s (write: 0.0053 s, read: 0.0099 s)
+Std dev : 0.0012 s (write: 0.0007 s, read: 0.0008 s)
+
+=== size = 100 MB (100 MiB) ===
+Run 1: 0.1220 s (write: 0.0439 s, read: 0.0781 s)
+Run 2: 0.1201 s (write: 0.0428 s, read: 0.0773 s)
+Run 3: 0.1173 s (write: 0.0412 s, read: 0.0761 s)
+Run 4: 0.1196 s (write: 0.0426 s, read: 0.0769 s)
+Run 5: 0.1190 s (write: 0.0419 s, read: 0.0771 s)
+Average : 0.1196 s (write: 0.0425 s, read: 0.0771 s)
+Std dev : 0.0017 s (write: 0.0010 s, read: 0.0007 s)
+
+=== size = 1 GB (1,024 MiB) ===
+Run 1: 1.2039 s (write: 0.4135 s, read: 0.7904 s)
+Run 2: 1.1668 s (write: 0.4261 s, read: 0.7407 s)
+Run 3: 1.2393 s (write: 0.4806 s, read: 0.7587 s)
+Run 4: 1.0869 s (write: 0.3707 s, read: 0.7162 s)
+Run 5: 1.0811 s (write: 0.3737 s, read: 0.7074 s)
+Average : 1.1556 s (write: 0.4129 s, read: 0.7427 s)
+Std dev : 0.0702 s (write: 0.0449 s, read: 0.0335 s)
