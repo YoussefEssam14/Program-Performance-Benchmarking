@@ -2,55 +2,65 @@
 
 Team members: Moaz Gaballah, Youssef Essam, Eslam Balbaa, Mahmoud Hussein, Mohanad Ahmed
 
-## How to run (Group 1a – CPU)
+## How to run
 
-```
-python group1_cpu/group1a_primes.py
+Run all commands from the repository root (on Windows, you can use `py` instead of `python3`). Keep the laptop plugged in and close other applications.
+
+### Group 1a – CPU (single core)
+
+```bash
+python3 group1_cpu/group1a_primes.py > results/group1a_<member>.txt
 ```
 
-- Language: Python 3, source: written by the team (single-core Sieve of Eratosthenes with `bytearray`)
+- Language: Python 3 (standard library only; single-core Sieve of Eratosthenes with `bytearray`), written by the team
 - Counts prime numbers up to 10^6 (78,498), 10^7 (664,579), and 10^8 (5,761,455)
 - Each size runs 5 times; every run time, the prime count, the average and the standard deviation are printed
-- Save results by running: `python group1a_primes.py > ../results/group1a_<member>.txt`
-- Keep the laptop plugged in and close other applications
 
-## How to run (Group 2b – Multi-core / Parallel)
+### Group 2b – Multi-core / Parallel
 
-```
-python group2_parallel/group2b_primes_parallel.py
+```bash
+python3 group2_parallel/group2b_primes_parallel.py > results/group2b_<member>.txt
 ```
 
-- Language: Python 3 (standard library only: `concurrent.futures.ProcessPoolExecutor`), source: written by the team
+- Language: Python 3 (standard library only: `concurrent.futures.ProcessPoolExecutor`), written by the team
 - Uses **processes** instead of threads so CPU-bound work bypasses Python's GIL and achieves true multi-core speedup
 - Counts prime numbers up to 10^8 (5,761,455) using a segmented Sieve of Eratosthenes with a fixed 1 MB sub-segment size (keeps cache behavior constant across worker counts)
 - Tests `1`, `2`, `4`, and `8` worker processes; each worker count runs 5 times (worker pool is warmed up before timing)
 - Prints every run time, verified prime count, average, standard deviation, speedup (`T1 / Tn`), and parallel efficiency
-- Save results by running: `python group2_parallel/group2b_primes_parallel.py > results/group2b_<member>.txt`
-- Keep the laptop plugged in and close other applications
 
-## How to run (Group 4a – Memory)
+### Group 3c – Graphics
 
-```
-python group4a_array_sum.py
+```bash
+python3 group3_graphics/group3c_rotating_cubes.py > results/group3c_<member>.txt
 ```
 
-- Language: Python 3, source: written by the team
-- Creates a list/array of 10^6, 10^7, 10^8 items and sums it
+- Language: Python 3 (standard library only: `tkinter`), written by the team
+- Renders rotating 3D wireframe cubes (800×600 canvas) for `10`, `100`, and `1,000` cubes
+- Each size runs 5 times for 3 seconds per run; every run FPS, frame count, average and standard deviation are printed
+- Requires a graphical display environment (window stays open while benchmarking)
+
+### Group 4a – Memory
+
+```bash
+python3 group4_memory/group4a_array_sum.py > results/group4a_<member>.txt
+```
+
+- Language: Python 3, written by the team
+- Creates a list/array of 10^6, 10^7, and 10^8 items and sums it
 - Each size runs 5 times; every run time, the average and the standard deviation are printed
-- Keep the laptop plugged in and close other applications
 
-## How to run (Group 5a – Disk / files)
+### Group 5a – Disk / Files
 
+```bash
+python3 group5_disk/group5a_file_write_read.py > results/group5a_<member>.txt
 ```
-python group5_disk/group5a_file_write_read.py
-```
 
-- Language: Python 3 (standard library only), source: written by the team
+- Language: Python 3 (standard library only), written by the team
 - Writes and then reads a deterministic text file of 10 MB (10 MiB), 100 MB (100 MiB), and 1 GB (1,024 MiB) using a fixed-seed 1 MiB ASCII text block and `os.fsync()` to flush writes to physical storage
 - Creates the temporary file in the OS local temp directory (outside the repo / cloud-sync folders) and deletes it after each run
+- On Linux where `/tmp` is mounted as RAM-backed `tmpfs`, prefix with `TMPDIR=/var/tmp` to benchmark physical storage instead of RAM
 - Each size runs 5 times; total, write, and read times, plus average and standard deviation are printed
-- Save results by running: `python group5_disk/group5a_file_write_read.py > results/group5a_<member>.txt`
-- Keep the laptop plugged in, ensure at least 2 GB of free disk space, and close other applications
+- Ensure at least 2 GB of free disk space
 
 ## File naming convention
 
@@ -192,7 +202,7 @@ Raw runs (one table per device):
 | Mohanad Ahmed | 100 cubes | 15.51 | 15.83 | 15.84 | 15.76 | 15.47 | 15.68 | 0.18 |
 | Mohanad Ahmed | 1000 cubes | 1.64 | 1.65 | 1.66 | 1.65 | 1.65 | 1.65 | 0.01 |
 
-### Group 4: Memory – Program 4a: Create a large list/array and sum its elements (Owner: ___ )
+### Group 4: Memory – Program 4a: Create a large list/array and sum its elements (Owner: Moaz Gaballah)
 Language/source: Python 3, written by the team (structure used: list / array)
 
 | Items | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
@@ -289,7 +299,7 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 
 - Time (or FPS for Graphics) vs. input size, one line per device (for each program)
 - Speedup vs. number of workers (Group 2b)
-- Regenerate all charts from the tables above with `py charts/generate_charts.py`
+- Regenerate all charts from the tables above with `python3 charts/generate_charts.py` (or `py charts/generate_charts.py` on Windows)
 
 ### Group 1a: CPU (Prime Counting)
 ![Group 1a: CPU Prime Counting](charts/group1a_cpu_primes.png)
