@@ -79,7 +79,7 @@ Program-Performance-Benchmarking/
 
 - Program files: `group<number><letter>_<short_name>.py`
 - Results files: `group<number><letter>_<member first name>.txt` (one per member per program)
-- Save results by running: `python group4a_array_sum.py > ../results/group4a_moaz.txt`
+- Save results by running: `python3 group4_memory/group4a_array_sum.py > results/group4a_<member>.txt`
 - Members: `moaz`, `youssef`, `eslam`, `mahmoud`, `mohanad`
 - Everyone uses the same sizes and 5 runs so the devices can be compared
 
@@ -131,6 +131,9 @@ Raw runs (one table per device):
 | Mohanad Ahmed | 10^8 | 10.7913 | 10.7262 | 10.7923 | 10.7101 | 10.8389 | 10.7717 | 0.0529 |
 
 Analysis: fastest device and why:
+- **Fastest device:** **Eslam Balbaa** (Intel Core i7-13700HX, Windows 11) won every input size: `0.0480 s` (`10^6`), `0.4949 s` (`10^7`), and `5.5033 s` (`10^8`).
+- **Why:** Because the Sieve of Eratosthenes is single-threaded, performance depends on single-core IPC, boost clock frequency, and L1/L2/L3 cache speed rather than core count. The i7-13700HX boosts higher on a single P-core than the i5-14450HX (`6.5496 s`) and Ryzen 7 7435S (`6.6512 s`), and significantly outpaces the older i5-7300U (`10.7717 s`) and i5-10500H (`14.0862 s`, likely throttled or running lower sustained clocks under Windows 11).
+- **Scaling:** Each 10× increase in `n` increased runtime by ~10–11.5× (consistent with $O(n \log \log n)$ work plus growing cache misses once the `bytearray` exceeds L3 cache at `10^8`, which is 100 MB).
 
 ### Group 2: Multi-core / parallel – Program 2b: Parallel prime counting up to 10^8 (Owner: Mohanad Ahmed)
 Language/source: Python 3 (standard library only; segmented Sieve of Eratosthenes using `ProcessPoolExecutor` with 1 MB fixed segments, written by the team)
@@ -167,12 +170,12 @@ Raw runs (one table per device):
 | Mohanad Ahmed | 4 | 9.5772 | 9.7305 | 9.7705 | 9.6368 | 9.6503 | 9.6731 | 0.0772 | 1.68x (42.0%) |
 | Mohanad Ahmed | 8 | 9.7975 | 10.4049 | 11.4343 | 12.1208 | 10.1358 | 10.7786 | 0.9678 | 1.51x (18.9%) |
 
-Speedup (T1 / Tn) and why it is not perfect (Mohanad Ahmed — cross-device comparison pending other members' runs):
+Speedup (T1 / Tn) and why it is not perfect (cross-device comparison across all 5 devices):
 - **Physical core scaling (1 → 2 workers):** Speedup reached **1.68×** (84.1% parallel efficiency), from `16.2652 s` down to `9.6716 s`. It falls short of `2.00×` due to Amdahl's Law (serial base-prime sieve and summation), IPC/pickling overhead, shared L3 cache/memory bandwidth contention, and OS scheduling variance (`± 0.9465 s`).
 - **Hyper-Threading plateau (2 → 4 workers):** On Mohanad's **2-core / 4-thread** Intel Core i5-7300U, adding a 3rd and 4th worker yielded **no additional speedup** (`9.6716 s` → `9.6731 s`, still `1.68×`, dropping efficiency to `42.0%`) because SMT threads compete for the same 2 physical cores' execution units.
 - **Oversubscription slowdown (4 → 8 workers):** Running 8 worker processes on 4 logical CPUs **degraded performance** to `10.7786 s` (`1.51×`, `18.9%` efficiency) due to context switching, cache thrashing, and scheduling overhead.
 - **Youssef Essam (10 cores / 16 threads — Intel Core i5-14450HX):** Scaled strongly through all tested worker counts: `1.82×` (`91.0%`) at 2 workers, `3.59×` (`89.7%`) at 4 workers, and `5.12×` (`64.1%`) at 8 workers, cutting runtime from `9.0676 s` to `1.7693 s`. Efficiency drops from `89.7%` at 4 workers to `64.1%` at 8 workers as work spills across slower hybrid/E-cores, all-core boost clocks drop, and workers share L3 cache/memory bandwidth alongside process/IPC overhead.
-- **Moaz Gaballah (8 cores / 16 threads — AMD Ryzen 7 7435S):** Achieved near-ideal linear scaling across all tested worker counts: `1.99×` (`99.4%`) at 2 workers, `3.99×` (`99.7%`) at 4 workers, and `7.99×` (`99.8%`) at 8 workers, cutting runtime from `9.9130 s` to `1.2411 s` (fastest 8-worker runtime so far). Unlike hybrid Intel CPUs, all 8 physical cores on the Ryzen 7 7435S are homogeneous, and the fixed 1 MB segment keeps working sets cache-resident.
+- **Moaz Gaballah (8 cores / 16 threads — AMD Ryzen 7 7435S):** Achieved near-ideal linear scaling across all tested worker counts: `1.99×` (`99.4%`) at 2 workers, `3.99×` (`99.7%`) at 4 workers, and `7.99×` (`99.8%`) at 8 workers, cutting runtime from `9.9130 s` to `1.2411 s` (fastest 8-worker runtime overall). Unlike hybrid Intel CPUs, all 8 physical cores on the Ryzen 7 7435S are homogeneous, and the fixed 1 MB segment keeps working sets cache-resident.
 - **Eslam Balbaa (16 cores / 24 threads — Intel Core i7-13700HX):** Achieved the fastest runtimes at 1, 2, and 4 workers (`7.4498 s` → `3.6747 s` → `2.1251 s`), scaling to `2.03×` (`101.4%`) at 2 workers, `3.51×` (`87.6%`) at 4 workers, and `5.45×` (`68.1%`, `1.3667 s`) at 8 workers. Efficiency drops at 4–8 workers due to hybrid P-core/E-core scheduling, lower all-core boost clocks, and shared L3 cache/IPC overhead.
 - **Mahmoud Hussein (6 cores / 12 threads — Intel Core i5-10500H):** Unlike Mohanad's 2-core CPU, Mahmoud's 6-core/12-thread processor continued scaling through **4 workers (`2.90×`, `72.4%` efficiency)** and **8 workers (`3.55×`, `44.4%` efficiency)**, reducing runtime from `35.9842 s` down to `10.1301 s` (slightly outperforming Mohanad at 8 workers). The slight apparent super-linear speedup at 2 workers (`2.22×`) stems from elevated variance in the 1-worker baseline (Run 2 spiked to `43.42 s`, raising `T1` mean; against the `~33.3 s` steady runs, 2-worker speedup is `~2.05×`). Efficiency drops to `44.4%` at 8 workers because 8 processes exceed the 6 physical cores (2 workers share SMT pipelines), all-core Turbo boost drops relative to single-core boost, and workers contend for shared L3 cache/memory bandwidth.
 - **Note on Python parallelism:** `ProcessPoolExecutor` (separate processes) is used instead of `threading` because CPython's Global Interpreter Lock (GIL) prevents multiple threads from executing CPU-bound Python bytecode in parallel across cores.
@@ -207,6 +210,11 @@ Raw runs (one table per device):
 | Mohanad Ahmed | 100 cubes | 15.51 | 15.83 | 15.84 | 15.76 | 15.47 | 15.68 | 0.18 |
 | Mohanad Ahmed | 1000 cubes | 1.64 | 1.65 | 1.66 | 1.65 | 1.65 | 1.65 | 0.01 |
 
+Analysis:
+- **Fastest device:** **Youssef Essam** (Ubuntu 26.04 LTS) achieved the highest FPS at every size: `1479.35 FPS` (10 cubes), `305.00 FPS` (100 cubes), and `39.93 FPS` (1,000 cubes), followed by **Moaz Gaballah** (also Ubuntu 26.04 LTS) at `577.76`, `132.35`, and `17.18 FPS`.
+- **Why OS & CPU mattered more than the GPU:** Although Tkinter renders onto a canvas window, all 3D rotation math, projection, and `canvas.coords()` updates run sequentially in Python/Tcl on the CPU rather than on the dedicated GPU. Consequently, Eslam's RTX 4060 (`5.15 FPS` at 1,000 cubes) trailed both Linux laptops (RTX 3050 / RTX 4050) by a wide margin—demonstrating that X11/Tk drawing overhead on Linux is substantially faster than GDI/Tkinter rendering on Windows, and explaining why even Mohanad's older Intel HD 620 (`1.65 FPS`) edged out Mahmoud's RTX 3050 Ti (`1.08 FPS`).
+- **Scaling:** Increasing cube count 10× drops FPS roughly 7–10× at high cube counts (`305 → 39.9 FPS`, `48.4 → 5.15 FPS`, `132.4 → 17.2 FPS`), as per-frame work scales linearly with the number of cubes and edges.
+
 ### Group 4: Memory – Program 4a: Create a large list/array and sum its elements (Owner: Moaz Gaballah)
 Language/source: Python 3, written by the team (structure used: list / array)
 
@@ -237,6 +245,10 @@ Raw runs (one table per device):
 | Mohanad Ahmed | 10^8 | 14.7973 | 13.0861 | 14.7019 | 14.2157 | 14.6604 | 14.2923 | 0.7105 |
 
 Analysis: how time grows with size, effect of RAM, surprising results:
+- **Fastest device:** **Youssef Essam** (16 GB DDR5-5600, Ubuntu 26.04 LTS) led at every size: `0.0367 s` (`10^6`), `0.3734 s` (`10^7`), and `3.7422 s` (`10^8`)—about `1.6×` faster than Moaz (`6.0417 s`), `1.9×` faster than Eslam (`7.2683 s`), and `3.8–4.6×` faster than Mohanad (`14.2923 s`) and Mahmoud (`17.3125 s`).
+- **Scaling with size:** Execution time scales almost perfectly linearly with item count (`O(n)`): every 10× increase in array size takes ~10× longer across all devices (e.g. Youssef: `0.0367 s → 0.3734 s → 3.7422 s`; Moaz: `0.0649 s → 0.6222 s → 6.0417 s`).
+- **Effect of RAM & Python overhead:** `array("q", range(n))` stores compact 8-byte signed integers (800 MB at `10^8` items), so all 5 devices (8–32 GB RAM) fit the array comfortably in RAM without swapping. Performance is driven by DDR5 vs. DDR4 memory bandwidth (5600 vs. 4800 vs. 2933/2400 MT/s), single-core CPU speed for building/iterating the CPython `range` and `sum()`, and OS/allocator efficiency (Linux vs. Windows).
+- **Surprising result:** Despite having **32 GB RAM**, Mahmoud's DDR4-2933 laptop (`17.3125 ± 3.1829 s`) was slower and far more variable at `10^8` than Mohanad's **8 GB DDR4-2400** laptop (`14.2923 ± 0.7105 s`), showing that capacity beyond what fits in RAM does not help—single-core runtime stability and background load/throttling dominate.
 
 ### Group 5: Disk / files – Program 5a: Write and then read a large text file (10 MB, 100 MB, 1 GB) (Owner: Mahmoud Hussein)
 Language/source: Python 3 (standard library only; deterministic 1 MiB ASCII text block with `flush()` + `os.fsync()` on writes and 1 MiB sequential UTF-8 reads, written by the team)
@@ -275,6 +287,22 @@ Write vs. Read breakdown (Moaz Gaballah — 512 GB M.2 NVMe Gen 4 SSD, run with 
 | 100 MB (100 MiB) | 0.1157 ± 0.0086 | 0.1085 ± 0.0157 | 0.2243 ± 0.0235 | 864 / 922 |
 | 1 GB (1,024 MiB) | 0.9926 ± 0.0830 | 0.8132 ± 0.0166 | 1.8058 ± 0.0870 | 1032 / 1259 |
 
+Write vs. Read breakdown (Youssef Essam — default `/tmp`, mounted as RAM-backed `tmpfs` on Ubuntu 26.04 LTS):
+
+| Size | Write Mean ± SD (s) | Read Mean ± SD (s) | Total Mean ± SD (s) | Effective Write / Read (MiB/s) |
+|---|---|---|---|---|
+| 10 MB (10 MiB) | 0.0053 ± 0.0007 | 0.0099 ± 0.0008 | 0.0152 ± 0.0012 | 1887 / 1010 |
+| 100 MB (100 MiB) | 0.0425 ± 0.0010 | 0.0771 ± 0.0007 | 0.1196 ± 0.0017 | 2353 / 1297 |
+| 1 GB (1,024 MiB) | 0.4129 ± 0.0449 | 0.7427 ± 0.0335 | 1.1556 ± 0.0702 | 2480 / 1379 |
+
+Write vs. Read breakdown (Eslam Balbaa — 512 GB M.2 NVMe SSD, Windows 11):
+
+| Size | Write Mean ± SD (s) | Read Mean ± SD (s) | Total Mean ± SD (s) | Effective Write / Read (MiB/s) |
+|---|---|---|---|---|
+| 10 MB (10 MiB) | 0.0164 ± 0.0013 | 0.2507 ± 0.0232 | 0.2671 ± 0.0235 | 610 / 40 |
+| 100 MB (100 MiB) | 0.1251 ± 0.0238 | 0.2995 ± 0.1366 | 0.4246 ± 0.1501 | 799 / 334 |
+| 1 GB (1,024 MiB) | 1.7137 ± 0.2193 | 2.2059 ± 0.3005 | 3.9197 ± 0.4531 | 598 / 464 |
+
 Write vs. Read breakdown (Mahmoud Hussein — Crucial P3 1 TB NVMe SSD):
 
 | Size | Write Mean ± SD (s) | Read Mean ± SD (s) | Total Mean ± SD (s) | Effective Write / Read (MiB/s) |
@@ -291,12 +319,13 @@ Write vs. Read breakdown (Mohanad Ahmed — SK hynix SC308 256 GB SATA SSD):
 | 100 MB (100 MiB) | 0.4722 ± 0.0025 | 0.1805 ± 0.0063 | 0.6527 ± 0.0062 | 212 / 554 |
 | 1 GB (1,024 MiB) | 4.2833 ± 0.0662 | 1.2307 ± 0.0684 | 5.5139 ± 0.1330 | 239 / 832 |
 
-*(Note: At 1 GB, Mohanad's immediate read speed of `832 MiB/s` exceeds the SATA III interface limit of ~550 MB/s because the just-written file is largely served from the OS page cache in RAM, while the `os.fsync()` write phase measures true SATA SSD throughput at `239 MiB/s` vs. `671 MiB/s` on Mahmoud's NVMe SSD.)*
+*(Note: On Youssef's Ubuntu 26.04 LTS system, `/tmp` is mounted as `tmpfs`, so his `2,480 MiB/s` write result measures RAM-backed filesystem speed rather than physical NVMe throughput; Moaz's run used `TMPDIR=/var/tmp` on physical ext4 NVMe storage and is the fastest verified disk result at `1.8058 s` / `1,032 MiB/s` write. On Mohanad's SATA SSD, the immediate read speed of `832 MiB/s` exceeds the SATA III interface limit of ~550 MB/s because the just-written file is largely served from the OS page cache in RAM, while the `os.fsync()` write phase measures true SATA SSD throughput at `239 MiB/s`.)*
 
-Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5 devices run):
-- **Primary hardware tested:** Secondary storage (NVMe SSD sequential write throughput and `os.fsync()` flush latency), with the OS page cache (RAM) and single-core UTF-8 text decoding affecting the immediate read phase.
-- **Scaling with input size:** Write time scaled nearly linearly with size (~0.022 s → 0.176 s → 1.525 s, reaching ~671 MiB/s at 1 GB). Read time followed a fixed-overhead + linear model (~0.09 s fixed open/OS-scan latency + ~1.0 ms/MiB, reaching ~919 MiB/s at 1 GB).
-- **Surprising result:** At 10 MB, reading (`0.1017 s`) was ~4.6× slower than writing (`0.0219 s`) because Windows file-open metadata + Windows Defender real-time inspection on a newly flushed `.txt` file adds a ~90 ms fixed latency that dominates small files, whereas at 1 GB that fixed cost is amortized and reads (`1.1143 s`) become faster than writes (`1.5253 s`).
+Analysis (cross-device comparison across all 5 devices):
+- **Fastest physical storage:** **Moaz Gaballah** (512 GB M.2 NVMe Gen 4 SSD, Linux ext4 via `TMPDIR=/var/tmp`) at `1.8058 s` total (`1,032 MiB/s` write, `1,259 MiB/s` read), ahead of **Mahmoud Hussein** (`2.6396 s`, `671 MiB/s` write), **Eslam Balbaa** (`3.9197 s`, `598 MiB/s` write), and **Mohanad Ahmed**'s SATA SSD (`5.5139 s`, `239 MiB/s` write). **Youssef Essam** recorded the lowest raw time (`1.1556 s`), but because his default `/tmp` is RAM-backed `tmpfs`, it is excluded from physical SSD rankings.
+- **Primary hardware tested:** Secondary storage (NVMe/SATA sequential write throughput and `os.fsync()` flush latency), with the OS page cache (RAM) and single-core UTF-8 text decoding affecting the immediate read phase.
+- **Scaling with input size:** Write time scaled nearly linearly with size across all devices. On Windows, read time showed a large fixed open/inspection latency (~90 ms on Mahmoud and Mohanad; ~240 ms on Eslam) that dominated small 10 MB files and amortized by 1 GB, whereas Linux had negligible fixed open overhead.
+- **Surprising result:** On Windows laptops, reading 10 MB took **4.6× to 15.3× longer than writing 10 MB** (e.g., Eslam: `0.2507 s` read vs. `0.0164 s` write) due to file-open metadata and real-time antivirus scanning of newly flushed `.txt` files—a pattern absent on Linux (`0.0132 s` read vs. `0.0161 s` write for Moaz).
 
 ---
 
@@ -325,11 +354,30 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 
 ## 4. Overall analysis
 
-- Fastest device for each program and why:
-- Which part of the computer affected each program most (CPU, graphics, memory, disk):
-- How time grew with input size:
-- Parallel speedup and why it is not perfect:
-- Surprising results:
+- **Fastest device for each program and why:**
+  - **Group 1a (CPU, single core):** **Eslam Balbaa** (`5.5033 s` at `10^8`) — highest single-core P-core boost/IPC on the Intel Core i7-13700HX.
+  - **Group 2b (Multi-core, 8 workers):** **Moaz Gaballah** (`1.2411 s`, `7.99×` speedup) — homogeneous 8-core AMD Ryzen 7 7435S avoided hybrid P/E-core imbalance and achieved `99.8%` efficiency (Eslam was fastest at 1, 2, and 4 workers).
+  - **Group 3c (Graphics, Tkinter 3D):** **Youssef Essam** (`39.93 FPS` at 1,000 cubes) — fast single-core CPU + lower Linux X11/Tk drawing overhead than Windows.
+  - **Group 4a (Memory, array sum):** **Youssef Essam** (`3.7422 s` at `10^8`) — fastest RAM bandwidth (DDR5-5600) paired with strong single-core performance on Linux.
+  - **Group 5a (Disk I/O, 1 GB):** **Moaz Gaballah** (`1.8058 s`, `1,032 MiB/s` write) among physical SSD runs via `TMPDIR=/var/tmp`. *(Youssef's `1.1556 s` used Ubuntu's RAM-backed `/tmp` `tmpfs`.)*
+- **Which part of the computer affected each program most (CPU, graphics, memory, disk):**
+  - **Group 1a:** Single-core CPU frequency/IPC and cache hierarchy (once the sieve reaches 100 MB at `10^8`).
+  - **Group 2b:** Physical core count, homogeneous vs. hybrid core design, and shared L3 cache/memory bandwidth.
+  - **Group 3c:** Single-core CPU + GUI toolkit/OS windowing stack (Tkinter/Tcl) rather than the dedicated GPU.
+  - **Group 4a:** Memory bandwidth (DDR5 vs. DDR4) and single-core Python interpreter/allocator speed.
+  - **Group 5a:** Physical storage write throughput and `os.fsync()` latency, with OS page cache (RAM) and Windows real-time AV scanning heavily affecting reads.
+- **How time grew with input size:**
+  - **Group 1a:** Roughly `10–11.5×` per `10×` increase in `n` ($O(n \log \log n)$ plus cache effects).
+  - **Group 3c:** FPS dropped roughly `7–10×` per `10×` increase in cubes ($O(n)$ per frame).
+  - **Group 4a:** Almost strictly linear (`~10×` per `10×` increase in items, $O(n)$).
+  - **Group 5a:** Write times scaled linearly with size; read times followed fixed-overhead + linear scaling (pronounced on Windows for 10 MB files).
+- **Parallel speedup and why it is not perfect:**
+  - Using `ProcessPoolExecutor` bypasses Python's GIL, enabling true multi-core speedup (`7.99×` on 8 homogeneous cores for Moaz; `5.45×` for Eslam; `5.12×` for Youssef; `3.55×` for Mahmoud; plateau at `1.68×` on Mohanad's 2-core CPU).
+  - Speedup falls short of ideal linear due to Amdahl's Law (serial base-prime sieve and aggregation), IPC/pickling overhead, shared L3/memory contention, lower all-core boost clocks, hybrid P/E-core asymmetry, SMT contention, and oversubscription (e.g., 8 workers on 4 logical threads slowed Mohanad down).
+- **Surprising results:**
+  - **Dedicated GPU didn't win Group 3c:** Both Linux laptops beat Eslam's RTX 4060 by 3–8× because Tkinter is CPU-bound and OS-windowing-bound.
+  - **RAM capacity didn't win Group 4a:** Mahmoud's 32 GB DDR4-2933 laptop was slower and noisier at `10^8` than Mohanad's 8 GB DDR4-2400 laptop.
+  - **Linux vs. Windows Disk I/O:** On Windows, reading 10 MB took `4.6–15.3×` longer than writing due to Defender/metadata latency; meanwhile, Ubuntu's default `tmpfs` `/tmp` can accidentally turn a disk benchmark into a RAM benchmark if `TMPDIR` isn't redirected to physical storage.
 
 ## 5. Conclusion and member contributions
 
