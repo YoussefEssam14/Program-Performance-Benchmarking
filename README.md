@@ -227,14 +227,17 @@ Language/source: Python 3 (standard library only; deterministic 1 MiB ASCII text
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10 MB | | 0.0152 ± 0.0012 s | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | 0.1487 ± 0.0144 s |
-| 100 MB | | 0.1196 ± 0.0017 s | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | 0.6527 ± 0.0062 s |
-| 1 GB | | 1.1556 ± 0.0702 s | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | 5.5139 ± 0.1330 s |
+| 10 MB | 0.0294 ± 0.0024 s | 0.0152 ± 0.0012 s | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | 0.1487 ± 0.0144 s |
+| 100 MB | 0.2243 ± 0.0235 s | 0.1196 ± 0.0017 s | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | 0.6527 ± 0.0062 s |
+| 1 GB | 1.8058 ± 0.0870 s | 1.1556 ± 0.0702 s | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | 5.5139 ± 0.1330 s |
 
 Raw runs (total time = write + read, one table per device):
 
 | Device | Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev |
 |---|---|---|---|---|---|---|---|---|
+| Moaz Gaballah | 10 MB | 0.0335 | 0.0279 | 0.0282 | 0.0277 | 0.0294 | 0.0294 | 0.0024 |
+| Moaz Gaballah | 100 MB | 0.2475 | 0.2302 | 0.2377 | 0.2194 | 0.1865 | 0.2243 | 0.0235 |
+| Moaz Gaballah | 1 GB | 1.7701 | 1.7847 | 1.7404 | 1.7752 | 1.9587 | 1.8058 | 0.0870 |
 | Youssef Essam | 10 MB | 0.0169 | 0.0149 | 0.0156 | 0.0148 | 0.0136 | 0.0152 | 0.0012 |
 | Youssef Essam | 100 MB | 0.1220 | 0.1201 | 0.1173 | 0.1196 | 0.1190 | 0.1196 | 0.0017 |
 | Youssef Essam | 1 GB | 1.2039 | 1.1668 | 1.2393 | 1.0869 | 1.0811 | 1.1556 | 0.0702 |
@@ -247,6 +250,14 @@ Raw runs (total time = write + read, one table per device):
 | Mohanad Ahmed | 10 MB | 0.1737 | 0.1409 | 0.1387 | 0.1421 | 0.1483 | 0.1487 | 0.0144 |
 | Mohanad Ahmed | 100 MB | 0.6457 | 0.6525 | 0.6540 | 0.6491 | 0.6621 | 0.6527 | 0.0062 |
 | Mohanad Ahmed | 1 GB | 5.3591 | 5.4031 | 5.5261 | 5.6747 | 5.6066 | 5.5139 | 0.1330 |
+
+Write vs. Read breakdown (Moaz Gaballah — 512 GB M.2 NVMe Gen 4 SSD, run with `TMPDIR=/var/tmp` to avoid RAM-backed `tmpfs` `/tmp`):
+
+| Size | Write Mean ± SD (s) | Read Mean ± SD (s) | Total Mean ± SD (s) | Effective Write / Read (MiB/s) |
+|---|---|---|---|---|
+| 10 MB (10 MiB) | 0.0161 ± 0.0020 | 0.0132 ± 0.0009 | 0.0294 ± 0.0024 | 621 / 758 |
+| 100 MB (100 MiB) | 0.1157 ± 0.0086 | 0.1085 ± 0.0157 | 0.2243 ± 0.0235 | 864 / 922 |
+| 1 GB (1,024 MiB) | 0.9926 ± 0.0830 | 0.8132 ± 0.0166 | 1.8058 ± 0.0870 | 1032 / 1259 |
 
 Write vs. Read breakdown (Mahmoud Hussein — Crucial P3 1 TB NVMe SSD):
 
