@@ -137,10 +137,10 @@ Language/source: Python 3 (standard library only; segmented Sieve of Eratosthene
 
 | Workers | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 1 | 9.9130 ± 0.1299 s | 9.0676 ± 0.0886 s | | 35.9842 ± 4.4346 s | 16.2652 ± 0.2773 s |
-| 2 | 4.9843 ± 0.1044 s | 4.9830 ± 0.3672 s | | 16.2298 ± 1.1948 s | 9.6716 ± 0.9465 s |
-| 4 | 2.4848 ± 0.0278 s | 2.5259 ± 0.1154 s | | 12.4263 ± 0.8979 s | 9.6731 ± 0.0772 s |
-| 8 | 1.2411 ± 0.0188 s | 1.7693 ± 0.1050 s | | 10.1301 ± 0.8914 s | 10.7786 ± 0.9678 s |
+| 1 | 9.9130 ± 0.1299 s | 9.0676 ± 0.0886 s | 7.4498 ± 0.0409 s | 35.9842 ± 4.4346 s | 16.2652 ± 0.2773 s |
+| 2 | 4.9843 ± 0.1044 s | 4.9830 ± 0.3672 s | 3.6747 ± 0.0242 s | 16.2298 ± 1.1948 s | 9.6716 ± 0.9465 s |
+| 4 | 2.4848 ± 0.0278 s | 2.5259 ± 0.1154 s | 2.1251 ± 0.0115 s | 12.4263 ± 0.8979 s | 9.6731 ± 0.0772 s |
+| 8 | 1.2411 ± 0.0188 s | 1.7693 ± 0.1050 s | 1.3667 ± 0.0315 s | 10.1301 ± 0.8914 s | 10.7786 ± 0.9678 s |
 
 Raw runs (one table per device):
 
@@ -154,6 +154,10 @@ Raw runs (one table per device):
 | Youssef Essam | 2 | 4.7775 | 4.8237 | 4.8544 | 4.8213 | 5.6379 | 4.9830 | 0.3672 | 1.82x (91.0%) |
 | Youssef Essam | 4 | 2.4407 | 2.6999 | 2.4593 | 2.4404 | 2.5893 | 2.5259 | 0.1154 | 3.59x (89.7%) |
 | Youssef Essam | 8 | 1.7490 | 1.8289 | 1.9104 | 1.7239 | 1.6345 | 1.7693 | 0.1050 | 5.12x (64.1%) |
+| Eslam Balbaa | 1 | 7.4582 | 7.4305 | 7.5116 | 7.4007 | 7.4482 | 7.4498 | 0.0409 | 1.00x (100.0%) |
+| Eslam Balbaa | 2 | 3.6708 | 3.7159 | 3.6635 | 3.6705 | 3.6527 | 3.6747 | 0.0242 | 2.03x (101.4%) |
+| Eslam Balbaa | 4 | 2.1443 | 2.1189 | 2.1142 | 2.1226 | 2.1255 | 2.1251 | 0.0115 | 3.51x (87.6%) |
+| Eslam Balbaa | 8 | 1.4223 | 1.3568 | 1.3580 | 1.3479 | 1.3483 | 1.3667 | 0.0315 | 5.45x (68.1%) |
 | Mahmoud Hussein | 1 | 36.7242 | 43.4241 | 33.4244 | 33.6305 | 32.7177 | 35.9842 | 4.4346 | 1.00x (100.0%) |
 | Mahmoud Hussein | 2 | 15.6196 | 15.9932 | 17.8762 | 16.8912 | 14.7690 | 16.2298 | 1.1948 | 2.22x (110.9%) |
 | Mahmoud Hussein | 4 | 11.6076 | 11.9396 | 13.6144 | 13.1555 | 11.8144 | 12.4263 | 0.8979 | 2.90x (72.4%) |
@@ -169,6 +173,7 @@ Speedup (T1 / Tn) and why it is not perfect (Mohanad Ahmed — cross-device comp
 - **Oversubscription slowdown (4 → 8 workers):** Running 8 worker processes on 4 logical CPUs **degraded performance** to `10.7786 s` (`1.51×`, `18.9%` efficiency) due to context switching, cache thrashing, and scheduling overhead.
 - **Youssef Essam (10 cores / 16 threads — Intel Core i5-14450HX):** Scaled strongly through all tested worker counts: `1.82×` (`91.0%`) at 2 workers, `3.59×` (`89.7%`) at 4 workers, and `5.12×` (`64.1%`) at 8 workers, cutting runtime from `9.0676 s` to `1.7693 s`. Efficiency drops from `89.7%` at 4 workers to `64.1%` at 8 workers as work spills across slower hybrid/E-cores, all-core boost clocks drop, and workers share L3 cache/memory bandwidth alongside process/IPC overhead.
 - **Moaz Gaballah (8 cores / 16 threads — AMD Ryzen 7 7435S):** Achieved near-ideal linear scaling across all tested worker counts: `1.99×` (`99.4%`) at 2 workers, `3.99×` (`99.7%`) at 4 workers, and `7.99×` (`99.8%`) at 8 workers, cutting runtime from `9.9130 s` to `1.2411 s` (fastest 8-worker runtime so far). Unlike hybrid Intel CPUs, all 8 physical cores on the Ryzen 7 7435S are homogeneous, and the fixed 1 MB segment keeps working sets cache-resident.
+- **Eslam Balbaa (16 cores / 24 threads — Intel Core i7-13700HX):** Achieved the fastest runtimes at 1, 2, and 4 workers (`7.4498 s` → `3.6747 s` → `2.1251 s`), scaling to `2.03×` (`101.4%`) at 2 workers, `3.51×` (`87.6%`) at 4 workers, and `5.45×` (`68.1%`, `1.3667 s`) at 8 workers. Efficiency drops at 4–8 workers due to hybrid P-core/E-core scheduling, lower all-core boost clocks, and shared L3 cache/IPC overhead.
 - **Mahmoud Hussein (6 cores / 12 threads — Intel Core i5-10500H):** Unlike Mohanad's 2-core CPU, Mahmoud's 6-core/12-thread processor continued scaling through **4 workers (`2.90×`, `72.4%` efficiency)** and **8 workers (`3.55×`, `44.4%` efficiency)**, reducing runtime from `35.9842 s` down to `10.1301 s` (slightly outperforming Mohanad at 8 workers). The slight apparent super-linear speedup at 2 workers (`2.22×`) stems from elevated variance in the 1-worker baseline (Run 2 spiked to `43.42 s`, raising `T1` mean; against the `~33.3 s` steady runs, 2-worker speedup is `~2.05×`). Efficiency drops to `44.4%` at 8 workers because 8 processes exceed the 6 physical cores (2 workers share SMT pipelines), all-core Turbo boost drops relative to single-core boost, and workers contend for shared L3 cache/memory bandwidth.
 - **Note on Python parallelism:** `ProcessPoolExecutor` (separate processes) is used instead of `threading` because CPython's Global Interpreter Lock (GIL) prevents multiple threads from executing CPU-bound Python bytecode in parallel across cores.
 - **Comparison with Group 1a:** `group2b` at 1 worker (`16.2652 s`) is slower than `group1a` (`10.7717 s`) on the same CPU because the segmented sieve pays offset math (`seg[multiple - seg_low]`) and loops over 1,229 base primes across 100 segments.
@@ -332,6 +337,6 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 |---|---|---|
 | Moaz Gaballah | Group 4a (Memory - Array Sum) | Prepared Group 4a program, benchmarked Group 1a, Group 2b, Group 3c, Group 4a & Group 5a on local device |
 | Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 1a, Group 2b, Group 3c, Group 4a & Group 5a on local device |
-| Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
+| Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 2b, Group 3c, Group 4a & Group 5a on local device |
 | Mahmoud Hussein | Group 5a (Disk / Files - Large Text File Write & Read) | Prepared Group 5a program, benchmarked Group 1a, Group 2b, Group 3c, Group 4a & Group 5a on local device |
 | Mohanad Ahmed | Group 2b (Multi-core / Parallel - Parallel Prime Counting) | Prepared Group 2b program, benchmarked Group 1a, Group 2b, Group 3c, Group 4a & Group 5a on local device |
