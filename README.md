@@ -14,6 +14,20 @@ python group1_cpu/group1a_primes.py
 - Save results by running: `python group1a_primes.py > ../results/group1a_<member>.txt`
 - Keep the laptop plugged in and close other applications
 
+## How to run (Group 2b – Multi-core / Parallel)
+
+```
+python group2_parallel/group2b_primes_parallel.py
+```
+
+- Language: Python 3 (standard library only: `concurrent.futures.ProcessPoolExecutor`), source: written by the team
+- Uses **processes** instead of threads so CPU-bound work bypasses Python's GIL and achieves true multi-core speedup
+- Counts prime numbers up to 10^8 (5,761,455) using a segmented Sieve of Eratosthenes with a fixed 1 MB sub-segment size (keeps cache behavior constant across worker counts)
+- Tests `1`, `2`, `4`, and `8` worker processes; each worker count runs 5 times (worker pool is warmed up before timing)
+- Prints every run time, verified prime count, average, standard deviation, speedup (`T1 / Tn`), and parallel efficiency
+- Save results by running: `python group2_parallel/group2b_primes_parallel.py > results/group2b_<member>.txt`
+- Keep the laptop plugged in and close other applications
+
 ## How to run (Group 4a – Memory)
 
 ```
@@ -69,7 +83,7 @@ Program-Performance-Benchmarking/
 | Youssef Essam | Intel Core i5-14450HX | 10 (16 threads) | 16 GB DDR5-5600 | NVIDIA GeForce RTX 3050 (6 GB) | 1 TB M.2 NVMe SSD | Ubuntu 26.04 LTS |
 | Eslam Balbaa | Intel Core i7-13700HX | 16 (24 threads) | 16 GB DDR5-4800 | NVIDIA GeForce RTX 4060 (8 GB) | 512 GB M.2 NVMe SSD | Windows 11 |
 | Mahmoud Hussein | Intel Core i5-10500H | 6 (12 threads) | 32 GB DDR4-2933 | NVIDIA GeForce RTX 3050 Ti (4 GB) | 1 TB M.2 NVMe SSD (Crucial P3) | Windows 11 |
-| Mohanad Ahmed | | | | | | |
+| Mohanad Ahmed | Intel Core i5-7300U | 2 (4 threads) | 8 GB DDR4-2400 | Intel HD Graphics 620 (integrated) | 256 GB SATA SSD (SK hynix SC308) | Windows 10 Pro |
 
 ---
 
@@ -82,9 +96,9 @@ Language/source: Python 3 (single-core Sieve of Eratosthenes using `bytearray`, 
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | | 0.0550 ± 0.0006 s | 0.0480 ± 0.0029 s | 0.1842 ± 0.0871 s | |
-| 10^7 | | 0.5832 ± 0.0107 s | 0.4949 ± 0.0027 s | 1.2528 ± 0.0367 s | |
-| 10^8 | | 6.5496 ± 0.1379 s | 5.5033 ± 0.0655 s | 14.0862 ± 1.0249 s | |
+| 10^6 | | 0.0550 ± 0.0006 s | 0.0480 ± 0.0029 s | 0.1842 ± 0.0871 s | 0.1001 ± 0.0058 s |
+| 10^7 | | 0.5832 ± 0.0107 s | 0.4949 ± 0.0027 s | 1.2528 ± 0.0367 s | 1.0172 ± 0.0154 s |
+| 10^8 | | 6.5496 ± 0.1379 s | 5.5033 ± 0.0655 s | 14.0862 ± 1.0249 s | 10.7717 ± 0.0529 s |
 
 Raw runs (one table per device):
 
@@ -99,29 +113,46 @@ Raw runs (one table per device):
 | Mahmoud Hussein | 10^6 | 0.3360 | 0.1689 | 0.1381 | 0.1180 | 0.1600 | 0.1842 | 0.0871 |
 | Mahmoud Hussein | 10^7 | 1.3175 | 1.2457 | 1.2356 | 1.2370 | 1.2280 | 1.2528 | 0.0367 |
 | Mahmoud Hussein | 10^8 | 12.7465 | 14.1026 | 14.0667 | 15.6250 | 13.8903 | 14.0862 | 1.0249 |
+| Mohanad Ahmed | 10^6 | 0.1069 | 0.1057 | 0.0978 | 0.0946 | 0.0957 | 0.1001 | 0.0058 |
+| Mohanad Ahmed | 10^7 | 1.0164 | 1.0026 | 1.0394 | 1.0031 | 1.0243 | 1.0172 | 0.0154 |
+| Mohanad Ahmed | 10^8 | 10.7913 | 10.7262 | 10.7923 | 10.7101 | 10.8389 | 10.7717 | 0.0529 |
 
 Analysis: fastest device and why:
 
-### Group 2: Multi-core / parallel – Program: ______ (Owner: ___ )
-Language/source: ______
+### Group 2: Multi-core / parallel – Program 2b: Parallel prime counting up to 10^8 (Owner: Mohanad Ahmed)
+Language/source: Python 3 (standard library only; segmented Sieve of Eratosthenes using `ProcessPoolExecutor` with 1 MB fixed segments, written by the team)
 
-| Threads | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
+| Workers | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 4 | | | | | |
-| 8 | | | | | |
+| 1 | | | | | 16.2652 ± 0.2773 s |
+| 2 | | | | | 9.6716 ± 0.9465 s |
+| 4 | | | | | 9.6731 ± 0.0772 s |
+| 8 | | | | | 10.7786 ± 0.9678 s |
 
-Speedup (T1 / Tn) and why it is not perfect:
+Raw runs (one table per device):
+
+| Device | Workers | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average | Std Dev | Speedup (T1/Tn) |
+|---|---|---|---|---|---|---|---|---|---|
+| Mohanad Ahmed | 1 | 16.6943 | 16.0175 | 16.3890 | 16.1040 | 16.1211 | 16.2652 | 0.2773 | 1.00x (100.0%) |
+| Mohanad Ahmed | 2 | 8.6597 | 9.4247 | 9.2557 | 11.1884 | 9.8296 | 9.6716 | 0.9465 | 1.68x (84.1%) |
+| Mohanad Ahmed | 4 | 9.5772 | 9.7305 | 9.7705 | 9.6368 | 9.6503 | 9.6731 | 0.0772 | 1.68x (42.0%) |
+| Mohanad Ahmed | 8 | 9.7975 | 10.4049 | 11.4343 | 12.1208 | 10.1358 | 10.7786 | 0.9678 | 1.51x (18.9%) |
+
+Speedup (T1 / Tn) and why it is not perfect (Mohanad Ahmed — cross-device comparison pending other members' runs):
+- **Physical core scaling (1 → 2 workers):** Speedup reached **1.68×** (84.1% parallel efficiency), from `16.2652 s` down to `9.6716 s`. It falls short of `2.00×` due to Amdahl's Law (serial base-prime sieve and summation), IPC/pickling overhead, shared L3 cache/memory bandwidth contention, and OS scheduling variance (`± 0.9465 s`).
+- **Hyper-Threading plateau (2 → 4 workers):** On Mohanad's **2-core / 4-thread** Intel Core i5-7300U, adding a 3rd and 4th worker yielded **no additional speedup** (`9.6716 s` → `9.6731 s`, still `1.68×`, dropping efficiency to `42.0%`) because SMT threads compete for the same 2 physical cores' execution units.
+- **Oversubscription slowdown (4 → 8 workers):** Running 8 worker processes on 4 logical CPUs **degraded performance** to `10.7786 s` (`1.51×`, `18.9%` efficiency) due to context switching, cache thrashing, and scheduling overhead.
+- **Note on Python parallelism:** `ProcessPoolExecutor` (separate processes) is used instead of `threading` because CPython's Global Interpreter Lock (GIL) prevents multiple threads from executing CPU-bound Python bytecode in parallel across cores.
+- **Comparison with Group 1a:** `group2b` at 1 worker (`16.2652 s`) is slower than `group1a` (`10.7717 s`) on the same CPU because the segmented sieve pays offset math (`seg[multiple - seg_low]`) and loops over 1,229 base primes across 100 segments.
 
 ### Group 3: Graphics – Program: 3c Rotating 3D Cubes (Owner: Youssef Essam)
 Language/source: Python 3 (Tkinter canvas 3D projection, written by the team)
 
 | Input size | Moaz (FPS) | Youssef (FPS) | Eslam (FPS) | Mahmoud (FPS) | Mohanad (FPS) |
 |---|---|---|---|---|---|
-| 10 cubes | | 1479.35 ± 68.11 | 417.48 ± 14.14 | 86.44 ± 16.92 | |
-| 100 cubes | | 305.00 ± 12.70 | 48.35 ± 1.62 | 12.68 ± 0.76 | |
-| 1000 cubes | | 39.93 ± 0.19 | 5.15 ± 0.02 | 1.08 ± 0.17 | |
+| 10 cubes | | 1479.35 ± 68.11 | 417.48 ± 14.14 | 86.44 ± 16.92 | 133.94 ± 7.08 |
+| 100 cubes | | 305.00 ± 12.70 | 48.35 ± 1.62 | 12.68 ± 0.76 | 15.68 ± 0.18 |
+| 1000 cubes | | 39.93 ± 0.19 | 5.15 ± 0.02 | 1.08 ± 0.17 | 1.65 ± 0.01 |
 
 Raw runs (one table per device):
 
@@ -136,15 +167,18 @@ Raw runs (one table per device):
 | Mahmoud Hussein | 10 cubes | 64.76 | 73.63 | 99.19 | 89.86 | 104.78 | 86.44 | 16.92 |
 | Mahmoud Hussein | 100 cubes | 12.74 | 13.03 | 12.77 | 13.44 | 11.41 | 12.68 | 0.76 |
 | Mahmoud Hussein | 1000 cubes | 1.13 | 0.86 | 1.31 | 1.12 | 0.98 | 1.08 | 0.17 |
+| Mohanad Ahmed | 10 cubes | 124.74 | 135.69 | 128.83 | 138.23 | 142.21 | 133.94 | 7.08 |
+| Mohanad Ahmed | 100 cubes | 15.51 | 15.83 | 15.84 | 15.76 | 15.47 | 15.68 | 0.18 |
+| Mohanad Ahmed | 1000 cubes | 1.64 | 1.65 | 1.66 | 1.65 | 1.65 | 1.65 | 0.01 |
 
 ### Group 4: Memory – Program 4a: Create a large list/array and sum its elements (Owner: ___ )
 Language/source: Python 3, written by the team (structure used: list / array)
 
 | Items | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10^6 | 0.0649 ± 0.0058 s | 0.0367 ± 0.0014 s | 0.0699 ± 0.0015 s | 0.1669 ± 0.0154 s | |
-| 10^7 | 0.6222 ± 0.0091 s | 0.3734 ± 0.0019 s | 0.7741 ± 0.0066 s | 1.3456 ± 0.0359 s | |
-| 10^8 | 6.0417 ± 0.0014 s | 3.7422 ± 0.0067 s | 7.2683 ± 0.5746 s | 17.3125 ± 3.1829 s | |
+| 10^6 | 0.0649 ± 0.0058 s | 0.0367 ± 0.0014 s | 0.0699 ± 0.0015 s | 0.1669 ± 0.0154 s | 0.1330 ± 0.0047 s |
+| 10^7 | 0.6222 ± 0.0091 s | 0.3734 ± 0.0019 s | 0.7741 ± 0.0066 s | 1.3456 ± 0.0359 s | 1.3381 ± 0.0298 s |
+| 10^8 | 6.0417 ± 0.0014 s | 3.7422 ± 0.0067 s | 7.2683 ± 0.5746 s | 17.3125 ± 3.1829 s | 14.2923 ± 0.7105 s |
 
 Raw runs (one table per device):
 
@@ -162,6 +196,9 @@ Raw runs (one table per device):
 | Mahmoud Hussein | 10^6 | 0.1828 | 0.1834 | 0.1600 | 0.1592 | 0.1492 | 0.1669 | 0.0154 |
 | Mahmoud Hussein | 10^7 | 1.3984 | 1.3455 | 1.3335 | 1.3517 | 1.2988 | 1.3456 | 0.0359 |
 | Mahmoud Hussein | 10^8 | 14.0906 | 15.0930 | 15.9621 | 21.1140 | 20.3028 | 17.3125 | 3.1829 |
+| Mohanad Ahmed | 10^6 | 0.1304 | 0.1379 | 0.1343 | 0.1263 | 0.1362 | 0.1330 | 0.0047 |
+| Mohanad Ahmed | 10^7 | 1.3873 | 1.3326 | 1.3410 | 1.3115 | 1.3183 | 1.3381 | 0.0298 |
+| Mohanad Ahmed | 10^8 | 14.7973 | 13.0861 | 14.7019 | 14.2157 | 14.6604 | 14.2923 | 0.7105 |
 
 Analysis: how time grows with size, effect of RAM, surprising results:
 
@@ -170,9 +207,9 @@ Language/source: Python 3 (standard library only; deterministic 1 MiB ASCII text
 
 | Input size | Moaz Gaballah | Youssef Essam | Eslam Balbaa | Mahmoud Hussein | Mohanad Ahmed |
 |---|---|---|---|---|---|
-| 10 MB | | 0.0152 ± 0.0012 s | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | |
-| 100 MB | | 0.1196 ± 0.0017 s | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | |
-| 1 GB | | 1.1556 ± 0.0702 s | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | |
+| 10 MB | | 0.0152 ± 0.0012 s | 0.2671 ± 0.0235 s | 0.1236 ± 0.0217 s | 0.1487 ± 0.0144 s |
+| 100 MB | | 0.1196 ± 0.0017 s | 0.4246 ± 0.1501 s | 0.3863 ± 0.0409 s | 0.6527 ± 0.0062 s |
+| 1 GB | | 1.1556 ± 0.0702 s | 3.9197 ± 0.4531 s | 2.6396 ± 0.1994 s | 5.5139 ± 0.1330 s |
 
 Raw runs (total time = write + read, one table per device):
 
@@ -187,6 +224,9 @@ Raw runs (total time = write + read, one table per device):
 | Mahmoud Hussein | 10 MB | 0.1121 | 0.1037 | 0.1546 | 0.1379 | 0.1097 | 0.1236 | 0.0217 |
 | Mahmoud Hussein | 100 MB | 0.4354 | 0.4147 | 0.3403 | 0.3913 | 0.3497 | 0.3863 | 0.0409 |
 | Mahmoud Hussein | 1 GB | 2.3808 | 2.8022 | 2.4730 | 2.8115 | 2.7308 | 2.6396 | 0.1994 |
+| Mohanad Ahmed | 10 MB | 0.1737 | 0.1409 | 0.1387 | 0.1421 | 0.1483 | 0.1487 | 0.0144 |
+| Mohanad Ahmed | 100 MB | 0.6457 | 0.6525 | 0.6540 | 0.6491 | 0.6621 | 0.6527 | 0.0062 |
+| Mohanad Ahmed | 1 GB | 5.3591 | 5.4031 | 5.5261 | 5.6747 | 5.6066 | 5.5139 | 0.1330 |
 
 Write vs. Read breakdown (Mahmoud Hussein — Crucial P3 1 TB NVMe SSD):
 
@@ -195,6 +235,16 @@ Write vs. Read breakdown (Mahmoud Hussein — Crucial P3 1 TB NVMe SSD):
 | 10 MB (10 MiB) | 0.0219 ± 0.0048 | 0.1017 ± 0.0175 | 0.1236 ± 0.0217 | 456 / 98 |
 | 100 MB (100 MiB) | 0.1757 ± 0.0358 | 0.2106 ± 0.0251 | 0.3863 ± 0.0409 | 569 / 475 |
 | 1 GB (1,024 MiB) | 1.5253 ± 0.1772 | 1.1143 ± 0.0490 | 2.6396 ± 0.1994 | 671 / 919 |
+
+Write vs. Read breakdown (Mohanad Ahmed — SK hynix SC308 256 GB SATA SSD):
+
+| Size | Write Mean ± SD (s) | Read Mean ± SD (s) | Total Mean ± SD (s) | Effective Write / Read (MiB/s) |
+|---|---|---|---|---|
+| 10 MB (10 MiB) | 0.0548 ± 0.0041 | 0.0939 ± 0.0133 | 0.1487 ± 0.0144 | 182 / 106 |
+| 100 MB (100 MiB) | 0.4722 ± 0.0025 | 0.1805 ± 0.0063 | 0.6527 ± 0.0062 | 212 / 554 |
+| 1 GB (1,024 MiB) | 4.2833 ± 0.0662 | 1.2307 ± 0.0684 | 5.5139 ± 0.1330 | 239 / 832 |
+
+*(Note: At 1 GB, Mohanad's immediate read speed of `832 MiB/s` exceeds the SATA III interface limit of ~550 MB/s because the just-written file is largely served from the OS page cache in RAM, while the `os.fsync()` write phase measures true SATA SSD throughput at `239 MiB/s` vs. `671 MiB/s` on Mahmoud's NVMe SSD.)*
 
 Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5 devices run):
 - **Primary hardware tested:** Secondary storage (NVMe SSD sequential write throughput and `os.fsync()` flush latency), with the OS page cache (RAM) and single-core UTF-8 text decoding affecting the immediate read phase.
@@ -206,10 +256,14 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 ## 3. Charts
 
 - Time (or FPS for Graphics) vs. input size, one line per device (for each program)
-- Speedup vs. number of threads (Group 2 – pending Group 2 results)
+- Speedup vs. number of workers (Group 2b)
+- Regenerate all charts from the tables above with `py charts/generate_charts.py`
 
 ### Group 1a: CPU (Prime Counting)
 ![Group 1a: CPU Prime Counting](charts/group1a_cpu_primes.png)
+
+### Group 2b: Multi-core / Parallel (Parallel Prime Counting Speedup)
+![Group 2b: Parallel Prime Counting Speedup](charts/group2b_parallel_speedup.png)
 
 ### Group 3c: Graphics (Rotating 3D Cubes)
 ![Group 3c: Graphics Rotating 3D Cubes](charts/group3c_graphics_cubes.png)
@@ -238,4 +292,4 @@ Analysis (Mahmoud Hussein — cross-device comparison to be completed once all 5
 | Youssef Essam | Group 3c (Graphics - Rotating 3D Cubes) | Prepared Group 3c program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Eslam Balbaa | Group 1a (CPU - Prime Counting) | Prepared Group 1a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
 | Mahmoud Hussein | Group 5a (Disk / Files - Large Text File Write & Read) | Prepared Group 5a program, benchmarked Group 1a, Group 3c, Group 4a & Group 5a on local device |
-| Mohanad Ahmed | | |
+| Mohanad Ahmed | Group 2b (Multi-core / Parallel - Parallel Prime Counting) | Prepared Group 2b program, benchmarked Group 1a, Group 2b, Group 3c, Group 4a & Group 5a on local device |
