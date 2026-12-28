@@ -1,0 +1,44 @@
+Group 2b - Parallel Prime Counting | n = 100,000,000 | segment = 1,000,000 | logical CPUs = 16
+
+=== workers = 1 (n = 100,000,000) ===
+Run 1: 8.9923 s (5,761,455 primes)
+Run 2: 9.1867 s (5,761,455 primes)
+Run 3: 9.0694 s (5,761,455 primes)
+Run 4: 8.9723 s (5,761,455 primes)
+Run 5: 9.1173 s (5,761,455 primes)
+Average : 9.0676 s
+Std dev : 0.0886 s
+
+=== workers = 2 (n = 100,000,000) ===
+Run 1: 4.7775 s (5,761,455 primes)
+Run 2: 4.8237 s (5,761,455 primes)
+Run 3: 4.8544 s (5,761,455 primes)
+Run 4: 4.8213 s (5,761,455 primes)
+Run 5: 5.6379 s (5,761,455 primes)
+Average : 4.9830 s
+Std dev : 0.3672 s
+
+=== workers = 4 (n = 100,000,000) ===
+Run 1: 2.4407 s (5,761,455 primes)
+Run 2: 2.6999 s (5,761,455 primes)
+Run 3: 2.4593 s (5,761,455 primes)
+Run 4: 2.4404 s (5,761,455 primes)
+Run 5: 2.5893 s (5,761,455 primes)
+Average : 2.5259 s
+Std dev : 0.1154 s
+
+=== workers = 8 (n = 100,000,000) ===
+Run 1: 1.7490 s (5,761,455 primes)
+Run 2: 1.8289 s (5,761,455 primes)
+Run 3: 1.9104 s (5,761,455 primes)
+Run 4: 1.7239 s (5,761,455 primes)
+Run 5: 1.6345 s (5,761,455 primes)
+Average : 1.7693 s
+Std dev : 0.1050 s
+
+=== Summary (n = 100,000,000) ===
+Workers | Average (s) | Std dev (s) | Speedup (T1/Tn) | Efficiency
+      1 |      9.0676 |      0.0886 |           1.00x |     100.0%
+      2 |      4.9830 |      0.3672 |           1.82x |      91.0%
+      4 |      2.5259 |      0.1154 |           3.59x |      89.7%
+      8 |      1.7693 |      0.1050 |           5.12x |      64.1%
